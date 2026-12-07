@@ -4,31 +4,46 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+    <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
-    <title>Ateljé Nellie</title>
+    <title>Posters | Ateljé Nellie</title>
 </head>
 <body class="bg-light">
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="container py-5">
-    <h1>Ateljé Nellie</h1>
+    <h1>Posters</h1>
     <p class="text-body-secondary">Posters med Nellie</p>
 
     <div class="row g-3">
         <div class="col-12 col-sm-6 col-lg-4" th:each="poster : ${posters}">
-            <div class="card h-100 shadow-sm">
-                <div class="card-body">
-                    <h2 class="h5 card-title">
-                        <a th:href="@{/posters/{id}(id=${poster.id})}"
+            <article class="card h-100 border-0 shadow-sm">
+                <div class="ratio ratio-4x3 rounded-top overflow-hidden">
+                    <img class="object-fit-cover"
+                         th:src="@{/images/{file}(file=${poster.imageFile})}"
+                         th:alt="${poster.title}">
+                </div>
+                <div class="card-body d-flex flex-column p-4">
+                    <h2 class="h5 mb-2">
+                        <a class="stretched-link text-decoration-none"
+                           th:href="@{/posters/{id}(id=${poster.id})}"
                            th:text="${poster.title}"></a>
                     </h2>
-                    <p class="card-text" th:text="|${poster.price} kr|"></p>
 
-                    <form method="post" th:action="@{/varukorg}">
-                        <input type="hidden" name="posterId" th:value="${poster.id}">
-                        <button type="submit" class="btn btn-primary">Lägg i varukorg</button>
-                    </form>
+                    <p class="text-body-secondary mb-4" th:text="${poster.description}"></p>
+
+                    <div class="mt-auto">
+                        <p class="fs-5 fw-semibold mb-3" th:text="|${poster.price} kr|"></p>
+
+                        <form method="post" th:action="@{/varukorg}">
+                            <input type="hidden" name="posterId" th:value="${poster.id}">
+                            <button class="btn btn-outline-primary position-relative z-2" type="submit">
+                                Lägg i varukorg
+                            </button>
+                        </form>
+                    </div>
                 </div>
-            </div>
+            </article>
         </div>
         <a class="btn btn-outline-primary mb-3" th:href="@{/kassa}">Till kassan</a>
     </div>

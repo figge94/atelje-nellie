@@ -21,10 +21,10 @@ public class PosterController {
     private final List<Poster> catalog = List.of(
             new Poster(1L, "Soffchefen", new BigDecimal("199"),
                     "Nellie på sin favoritplats i soffan.",
-                    "30 × 40 cm", "Matt papper, 200 g/m²"),
+                    "30 × 40 cm", "Matt papper, 200 g/m²", "nellie-in-profile.jpg"),
             new Poster(2L, "Skogspatrullen", new BigDecimal("249"),
                     "Nellie på upptäcktsfärd bland träd och stigar.",
-                    "50 × 70 cm", "Matt papper, 200 g/m²")
+                    "50 × 70 cm", "Matt papper, 200 g/m²", "nellie-outside.jpg")
     );
 
     @GetMapping("/posters")

@@ -2,10 +2,14 @@
      th:fragment="navbar"
      class="navbar bg-white border-bottom"
      aria-label="Huvudmeny">
-    <div class="container gap-2">
-        <a class="navbar-brand" th:href="@{/}">Ateljé Nellie</a>
+    <div class="container flex-column align-items-center gap-2 py-2">
+        <a class="navbar-brand m-0 p-0"
+           th:href="@{/}"
+           style="font-family: 'Allura', cursive; font-size: clamp(2.5rem, 6vw, 3.5rem); font-weight: 400; line-height: 1.2; text-transform: none; letter-spacing: normal;">
+            Ateljé Nellie
+        </a>
 
-        <div class="navbar-nav flex-row flex-wrap gap-3">
+        <div class="navbar-nav flex-row flex-wrap justify-content-center gap-3">
             <a class="nav-link" th:href="@{/}">Hem</a>
             <a class="nav-link" th:href="@{/posters}">Posters</a>
             <a class="nav-link" th:href="@{/om}">Om Nellie</a>

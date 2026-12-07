@@ -8,6 +8,7 @@ public record Poster(
         BigDecimal price,
         String description,
         String size,
-        String paper
+        String paper,
+        String imageFile
 ) {
 }

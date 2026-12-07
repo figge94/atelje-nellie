@@ -4,30 +4,42 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+    <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
     <title th:text="|${poster.title} Ateljé Nellie|">Ateljé Nellie</title>
 </head>
 <body class="bg-light">
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="container py-5">
-    <h1 th:text="${poster.title}"></h1>
-    <p th:text="|${poster.price} kr|"></p>
-    <p th:text="${poster.description}"></p>
+    <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-12 col-lg-8">
+            <img class="img-fluid w-100 rounded"
+                 th:src="@{/images/{file}(file=${poster.imageFile})}"
+                 th:alt="|Nellie – ${poster.title}|">
+        </div>
 
-    <h2 class="h5">Specifikationer</h2>
-    <dl>
-        <dt>Storlek</dt>
-        <dd th:text="${poster.size}"></dd>
-        <dt>Papper</dt>
-        <dd th:text="${poster.paper}"></dd>
-    </dl>
+        <div class="col-12 col-lg-4">
+            <h1 th:text="${poster.title}"></h1>
+            <p class="fs-4 fw-semibold" th:text="|${poster.price} kr|"></p>
+            <p th:text="${poster.description}"></p>
 
-    <form class="mb-3" method="post" th:action="@{/varukorg}">
-        <input type="hidden" name="posterId" th:value="${poster.id}">
-        <button type="submit" class="btn btn-primary">Lägg i varukorg</button>
-    </form>
+            <h2 class="h5 mt-4">Specifikationer</h2>
+            <dl>
+                <dt>Storlek</dt>
+                <dd th:text="${poster.size}"></dd>
+                <dt>Papper</dt>
+                <dd th:text="${poster.paper}"></dd>
+            </dl>
 
-    <a th:href="@{/posters}">Tillbaka till katalogen</a>
+            <form class="mt-4 mb-3" method="post" th:action="@{/varukorg}">
+                <input type="hidden" name="posterId" th:value="${poster.id}">
+                <button class="btn btn-primary" type="submit">Lägg i varukorg</button>
+            </form>
+
+            <a th:href="@{/posters}">Tillbaka till katalogen</a>
+        </div>
+    </div>
 </main>
 </body>
 </html>
