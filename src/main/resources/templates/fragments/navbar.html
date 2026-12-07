@@ -1,0 +1,15 @@
+<nav xmlns:th="http://www.thymeleaf.org"
+     th:fragment="navbar"
+     class="navbar bg-white border-bottom"
+     aria-label="Huvudmeny">
+    <div class="container gap-2">
+        <a class="navbar-brand" th:href="@{/static}">Ateljé Nellie</a>
+
+        <div class="navbar-nav flex-row flex-wrap gap-3">
+            <a class="nav-link" th:href="@{/}">Hem</a>
+            <a class="nav-link" th:href="@{/posters}">Posters</a>
+            <a class="nav-link" th:href="@{/om}">Om Nellie</a>
+            <a class="nav-link" th:href="@{/kassa}">Kassa</a>
+        </div>
+    </div>
+</nav>

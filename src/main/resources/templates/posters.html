@@ -8,6 +8,7 @@
     <title>Ateljé Nellie</title>
 </head>
 <body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="container py-5">
     <h1>Ateljé Nellie</h1>
     <p class="text-body-secondary">Posters med Nellie</p>
@@ -18,6 +19,11 @@
                 <div class="card-body">
                     <h2 class="h5 card-title" th:text="${poster.title}"></h2>
                     <p class="card-text" th:text="|${poster.price} kr|"></p>
+
+                    <form method="post" th:action="@{/varukorg}">
+                        <input type="hidden" name="posterId" th:value="${poster.id}">
+                        <button type="submit" class="btn btn-primary">Lägg i varukorg</button>
+                    </form>
                 </div>
             </div>
         </div>

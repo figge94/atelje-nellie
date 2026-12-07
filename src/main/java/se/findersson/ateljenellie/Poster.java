@@ -2,5 +2,5 @@ package se.findersson.ateljenellie;
 
 import java.math.BigDecimal;
 
-public record Poster(String title, BigDecimal price) {
+public record Poster(long id, String title, BigDecimal price) {
 }

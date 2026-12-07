@@ -1,4 +1,4 @@
-package se.findersson.ateljenellie;
+package se.findersson.ateljenellie.controller;
 
 import org.springframework.stereotype.Controller;
 import org.springframework.web.bind.annotation.GetMapping;

@@ -8,9 +8,22 @@
           href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
 </head>
 <body>
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="container py-5">
     <h1>Kassa</h1>
-    <p>Din varukorg är tom.</p>
+    <p th:if="${message != null}" class="alert alert-success" th:text="${message}"></p>
+    <p th:if="${selectedPoster == null}">Din varukorg är tom.</p>
+
+    <div th:if="${selectedPoster != null}">
+        <h2 th:text="${selectedPoster.title}"></h2>
+        <p th:text="|${selectedPoster.price} kr|"></p>
+        <form method="post" th:action="@{/kassa/ta-bort}">
+            <button type="submit" class="btn btn-outline-secondary">Ta bort</button>
+        </form>
+        <form method="post" th:action="@{/kassa/slutfor}">
+            <button type="submit" class="btn btn-primary">Slutför testköp</button>
+        </form>
+    </div>
     <a class="btn btn-outline-primary" th:href="@{/posters}">
         Tillbaka till katalogen
     </a>
