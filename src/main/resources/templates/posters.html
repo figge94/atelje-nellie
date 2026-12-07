@@ -17,7 +17,10 @@
         <div class="col-12 col-sm-6 col-lg-4" th:each="poster : ${posters}">
             <div class="card h-100 shadow-sm">
                 <div class="card-body">
-                    <h2 class="h5 card-title" th:text="${poster.title}"></h2>
+                    <h2 class="h5 card-title">
+                        <a th:href="@{/posters/{id}(id=${poster.id})}"
+                           th:text="${poster.title}"></a>
+                    </h2>
                     <p class="card-text" th:text="|${poster.price} kr|"></p>
 
                     <form method="post" th:action="@{/varukorg}">

@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.server.ResponseStatusException;
 import se.findersson.ateljenellie.Poster;
 
@@ -18,14 +19,24 @@ import java.util.List;
 public class PosterController {
 
     private final List<Poster> catalog = List.of(
-            new Poster(1L, "Soffchefen", new BigDecimal("199")),
-            new Poster(2L, "Skogspatrullen", new BigDecimal("249"))
+            new Poster(1L, "Soffchefen", new BigDecimal("199"),
+                    "Nellie på sin favoritplats i soffan.",
+                    "30 × 40 cm", "Matt papper, 200 g/m²"),
+            new Poster(2L, "Skogspatrullen", new BigDecimal("249"),
+                    "Nellie på upptäcktsfärd bland träd och stigar.",
+                    "50 × 70 cm", "Matt papper, 200 g/m²")
     );
 
     @GetMapping("/posters")
     public String posters(Model model) {
         model.addAttribute("posters", catalog);
         return "posters";
+    }
+
+    @GetMapping("/posters/{id}")
+    public String posterDetails(@PathVariable("id") long id, Model model) {
+        model.addAttribute("poster", findPoster(id));
+        return "poster-details";
     }
 
     @PostMapping("/varukorg")
