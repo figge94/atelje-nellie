@@ -19,12 +19,12 @@ import java.util.List;
 public class PosterController {
 
     private final List<Poster> catalog = List.of(
-            new Poster(1L, "Soffchefen", new BigDecimal("199"),
-                    "Nellie på sin favoritplats i soffan.",
-                    "30 × 40 cm", "Matt papper, 200 g/m²", "nellie-in-profile.jpg"),
-            new Poster(2L, "Skogspatrullen", new BigDecimal("249"),
-                    "Nellie på upptäcktsfärd bland träd och stigar.",
-                    "50 × 70 cm", "Matt papper, 200 g/m²", "nellie-outside.jpg")
+            new Poster(1L, "Nellie i profil", new BigDecimal("199"),
+                    "Ett närporträtt av Nellie i varmt ljus, med blicken riktad åt sidan.",
+                    "40 × 30 cm", "Matt papper, 200 g/m²", "nellie-in-profile.jpg"),
+            new Poster(2L, "Kvällsvila", new BigDecimal("249"),
+                    "Nellie vilar med nosen i gräset medan solen går ner bakom henne.",
+                    "60 × 45 cm", "Matt papper, 200 g/m²", "nellie-outside.jpg")
     );
 
     @GetMapping("/posters")
