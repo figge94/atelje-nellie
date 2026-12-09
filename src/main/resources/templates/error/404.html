@@ -1,12 +1,6 @@
 <!doctype html>
 <html lang="sv" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet"
-          href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
-    <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+<head th:replace="~{fragments/head :: head(~{::title}, ~{})}">
     <title>Sidan hittades inte | Ateljé Nellie</title>
 </head>
 <body class="bg-light">

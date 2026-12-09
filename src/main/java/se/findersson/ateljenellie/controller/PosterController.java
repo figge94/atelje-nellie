@@ -124,13 +124,6 @@ public class PosterController {
         }
     }
 
-    @PostMapping("/varukorg")
-    public String addToCart(@RequestParam("posterId") long posterId, HttpSession session) {
-        Poster selectedPoster = findPoster(posterId);
-        session.setAttribute("selectedPoster", selectedPoster);
-        return "redirect:/kassa";
-    }
-
     private Poster findPoster(long posterId) {
         return posterService.findById(posterId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
