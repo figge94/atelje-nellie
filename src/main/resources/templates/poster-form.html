@@ -19,8 +19,8 @@
         <div th:if="${savedMessage}" th:text="${savedMessage}"
              class="alert alert-success" role="status"></div>
 
-        <form th:action="@{/posters}" th:object="${posterForm}" method="post"
-              class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+        <form th:action="@{/posters}" th:object="${posterForm}"
+              method="post" enctype="multipart/form-data">
             <div class="row g-3">
                 <div class="col-12">
                     <label class="form-label" for="title">Titel</label>
@@ -67,11 +67,11 @@
                 </div>
 
                 <div class="col-md-6">
-                    <label class="form-label" for="imageFile">Bildens filnamn</label>
-                    <input class="form-control" id="imageFile" type="text"
-                           placeholder="nellie-agility.jpg"
-                           th:field="*{imageFile}" th:errorclass="is-invalid">
-                    <div class="invalid-feedback" th:errors="*{imageFile}"></div>
+                    <label class="form-label" for="image">Välj bild</label>
+                    <input class="form-control" id="image" name="image" type="file"
+                           accept="image/jpeg,image/png"
+                           th:classappend="${#fields.hasErrors('image')} ? 'is-invalid' : ''">
+                    <div class="invalid-feedback" th:errors="*{image}"></div>
                 </div>
             </div>
 

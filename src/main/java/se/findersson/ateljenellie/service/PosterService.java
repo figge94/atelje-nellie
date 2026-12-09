@@ -2,14 +2,20 @@ package se.findersson.ateljenellie.service;
 
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 import se.findersson.ateljenellie.Poster;
 import se.findersson.ateljenellie.PosterEntity;
 import se.findersson.ateljenellie.PosterForm;
 import se.findersson.ateljenellie.repository.PosterRepository;
 
-import java.math.BigDecimal;
+import javax.imageio.ImageIO;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class PosterService {
@@ -20,7 +26,12 @@ public class PosterService {
         this.posterRepository = posterRepository;
     }
 
-    public Long create(PosterForm form) {
+    public Long create(PosterForm form) throws IOException {
+        BufferedImage image = readImage(form.getImage());
+        Path directory = Files.createDirectories(Path.of("uploads", "images"));
+        String imageFile = UUID.randomUUID() + ".png";
+        Path target = directory.resolve(imageFile);
+
         PosterEntity poster = new PosterEntity(
                 form.getTitle(),
                 form.getPrice(),
@@ -29,23 +40,54 @@ public class PosterService {
                 form.getSize(),
                 form.getPaper(),
                 form.getStockQuantity(),
-                form.getImageFile()
+                imageFile
         );
 
-        return posterRepository.save(poster).getId();
+        try {
+            if (!ImageIO.write(image, "png", target.toFile())) {
+                throw new IOException("Kunde inte skriva PNG-filen.");
+            }
+            return posterRepository.saveAndFlush(poster).getId();
+        } catch (IOException | RuntimeException exception) {
+            try {
+                Files.deleteIfExists(target);
+            } catch (IOException cleanupException) {
+                exception.addSuppressed(cleanupException);
+            }
+            throw exception;
+        }
     }
 
-    private final List<Poster> catalog = List.of(
-            new Poster(1L, "Nellie i profil", new BigDecimal("199"),
-                    "Ett närporträtt av Nellie i varmt ljus, med blicken riktad åt sidan.",
-                    "40 × 30 cm", "Matt papper, 200 g/m²", "nellie-in-profile.jpg"),
-            new Poster(2L, "Kvällsvila", new BigDecimal("249"),
-                    "Nellie vilar med nosen i gräset medan solen går ner bakom henne.",
-                    "60 × 45 cm", "Matt papper, 200 g/m²", "nellie-outside.jpg"),
-            new Poster(3L, "Nellie kör agility", new BigDecimal("199"),
-                    "Nellie kör agility på landet.",
-                    "40 × 30 cm", "Matt papper, 200 g/m²", "nellie-agility.jpg")
-    );
+    private BufferedImage readImage(MultipartFile file) throws IOException {
+        if (file == null || file.isEmpty()) {
+            throw new IllegalArgumentException("Välj en bild.");
+        }
+
+        try (var input = file.getInputStream();
+             var imageInput = ImageIO.createImageInputStream(input)) {
+            var readers = ImageIO.getImageReaders(imageInput);
+            if (!readers.hasNext()) {
+                throw new IllegalArgumentException("Välj en JPEG- eller PNG-bild.");
+            }
+
+            var reader = readers.next();
+            try {
+                String format = reader.getFormatName();
+                if (!format.equalsIgnoreCase("JPEG") && !format.equalsIgnoreCase("PNG")) {
+                    throw new IllegalArgumentException("Välj en JPEG- eller PNG-bild.");
+                }
+
+                reader.setInput(imageInput);
+                if (reader.getWidth(0) > 4000 || reader.getHeight(0) > 4000) {
+                    throw new IllegalArgumentException("Bilden får vara högst 4000 × 4000 pixlar.");
+                }
+
+                return reader.read(0);
+            } finally {
+                reader.dispose();
+            }
+        }
+    }
 
     public List<Poster> findAll() {
         return posterRepository.findAll(Sort.by("id")).stream()
