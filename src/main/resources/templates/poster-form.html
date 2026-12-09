@@ -20,9 +20,9 @@
         <div th:if="${savedMessage}" th:text="${savedMessage}"
              class="alert alert-success" role="status"></div>
 
-        <form th:action="${editId == null} ? @{/posters} : @{/posters/{id}/edit(id=${editId})}"
+        <form class="card rounded-3 shadow-sm p-4 p-md-5" th:action="${editId == null} ? @{/posters} : @{/posters/{id}/edit(id=${editId})}"
               th:object="${posterForm}" method="post" enctype="multipart/form-data">
-            <div class="row g-3">
+            <div class="row g-4">
                 <div class="col-12">
                     <label class="form-label" for="title">Titel</label>
                     <input class="form-control" id="title" type="text"
@@ -67,7 +67,7 @@
                     <div class="invalid-feedback" th:errors="*{stockQuantity}"></div>
                 </div>
 
-                <div class="col-md-6">
+                <div class="col-md-12">
                     <label class="form-label" for="image">Välj bild</label>
                     <input class="form-control" id="image" name="image" type="file"
                            accept="image/jpeg,image/png"

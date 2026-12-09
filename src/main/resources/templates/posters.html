@@ -4,9 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
-    <link rel="stylesheet"
           href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+    <link rel="stylesheet" th:href="@{/css/cards.css}">
     <title>Posters | Ateljé Nellie</title>
 </head>
 <body class="bg-light">
@@ -17,7 +18,7 @@
 
     <div class="row g-3">
         <div class="col-12 col-sm-6 col-lg-4" th:each="poster : ${posters}">
-            <article class="card h-100 border-0 shadow-sm">
+            <article class="card h-100 border-0 shadow-sm hover-lift">
                 <div class="ratio ratio-4x3 rounded-top overflow-hidden">
                     <img class="object-fit-cover"
                          th:src="@{/images/{file}(file=${poster.imageFile})}"
@@ -48,5 +49,6 @@
         <a class="btn btn-outline-primary mb-3" th:href="@{/kassa}">Till kassan</a>
     </div>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

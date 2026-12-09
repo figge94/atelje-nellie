@@ -11,10 +11,42 @@
 </head>
 <body>
 <div th:replace="~{fragments/navbar :: navbar}"></div>
-<main class="container py-5">
-    <h1>Om Nellie</h1>
-    <p class="lead">Nellie är min hund och modellen bakom alla posters.</p>
-    <a th:href="@{/}">Till startsidan</a>
+<main class="container py-4 py-lg-5">
+    <div class="row align-items-center g-4 g-lg-5">
+        <div class="col-lg-6">
+            <div class="ratio ratio-1x1 rounded-circle overflow-hidden">
+                <img class="object-fit-cover"
+                     th:src="@{/images/nellie.jpg}"
+                     alt="Närporträtt av Nellie i profil">
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <section class="bg-body-tertiary rounded-3 p-4 p-md-5">
+                <h1 class="display-5 mb-3">Om Nellie</h1>
+
+                <p class="lead">
+                    Nellie är min treåriga Australian Shepherd och modellen bakom alla posters här.
+                </p>
+
+                <p>
+                    Hon gillar att vara ute och köra agility. På banan är det full fart,
+                    men hon är också bra på att hitta en skön plats i gräset när det är dags
+                    att ta en paus.
+                </p>
+
+                <p class="mb-4">
+                    På bilderna får du se lite av båda sidorna av Nellie. Ibland är hon mitt
+                    i ett hopp på agilitybanan, ibland ligger hon med nosen i gräset och
+                    njuter av kvällssolen.
+                </p>
+
+                <a class="btn btn-primary" th:href="@{/posters}">
+                    Se posters
+                </a>
+            </section>
+        </div>
+    </div>
 </main>
 </body>
 </html>
