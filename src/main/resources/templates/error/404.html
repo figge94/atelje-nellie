@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sv" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+    <title>Sidan hittades inte | Ateljé Nellie</title>
+</head>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
+
+<main class="container py-5">
+    <div class="row justify-content-center">
+        <section class="col-12 col-md-8 col-lg-6 text-center">
+            <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+                <p class="text-body-secondary mb-2">Fel 404</p>
+                <h1 class="h2 mb-3">Sidan hittades inte</h1>
+                <p class="text-body-secondary mb-4">
+                    Adressen kan vara felstavad eller sidan kan ha flyttats.
+                </p>
+                <a class="btn btn-primary" th:href="@{/posters}">Visa posters</a>
+                <a class="btn btn-link" th:href="@{/}">Till startsidan</a>
+            </div>
+        </section>
+    </div>
+</main>
+</body>
+</html>
