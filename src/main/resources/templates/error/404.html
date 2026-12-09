@@ -7,18 +7,32 @@
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 
 <main class="container py-5">
-    <div class="row justify-content-center">
-        <section class="col-12 col-md-8 col-lg-6 text-center">
-            <div class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
-                <p class="text-body-secondary mb-2">Fel 404</p>
-                <h1 class="h2 mb-3">Sidan hittades inte</h1>
-                <p class="text-body-secondary mb-4">
-                    Adressen kan vara felstavad eller sidan kan ha flyttats.
-                </p>
-                <a class="btn btn-primary" th:href="@{/posters}">Visa posters</a>
-                <a class="btn btn-link" th:href="@{/}">Till startsidan</a>
+    <div class="mx-auto bg-white border rounded-3 shadow-sm p-4 p-md-5"
+         style="max-width: 760px;">
+        <div class="row align-items-center justify-content-center g-4">
+            <div class="col-7 col-sm-5 col-md-4">
+                <div class="ratio ratio-1x1 rounded-circle overflow-hidden">
+                    <img class="object-fit-cover"
+                         th:src="@{/images/nellie-autumn.jpg}"
+                         alt="Nellie vilar i gräset">
+                </div>
             </div>
-        </section>
+
+            <div class="col-12 col-md-8 text-center text-md-start">
+                <p class="text-body-secondary mb-2">Fel 404</p>
+                <h1 class="h2 mb-3">Nellie tappade spåret</h1>
+                <p class="mb-4">
+                    Vi hittade inte sidan du letade efter.
+                    Nellie tog en paus i gräset, men du kan fortsätta till katalogen.
+                </p>
+
+                <div class="d-flex flex-wrap justify-content-center
+                            justify-content-md-start gap-2">
+                    <a class="btn btn-primary" th:href="@{/posters}">Visa posters</a>
+                    <a class="btn btn-outline-secondary" th:href="@{/}">Till startsidan</a>
+                </div>
+            </div>
+        </div>
     </div>
 </main>
 </body>
