@@ -8,6 +8,19 @@
 <div th:replace="~{fragments/navbar :: navbar}"></div>
 <main class="container py-5">
     <h1>Posters</h1>
+
+    <form method="get" th:action="@{/posters}"
+          class="d-flex flex-wrap justify-content-end align-items-center gap-2 mb-4">
+        <label for="sort" class="form-label mb-0">Sortera efter</label>
+        <select id="sort" name="sort" class="form-select w-auto">
+            <option value="oldest" th:selected="${sort == 'oldest'}">Äldsta först</option>
+            <option value="newest" th:selected="${sort == 'newest'}">Senaste först</option>
+            <option value="price-asc" th:selected="${sort == 'price-asc'}">Lägsta pris</option>
+            <option value="price-desc" th:selected="${sort == 'price-desc'}">Högsta pris</option>
+        </select>
+        <button class="btn btn-primary" type="submit">Sortera</button>
+    </form>
+
     <p class="text-body-secondary">Posters med Nellie</p>
 
     <div class="row g-3">

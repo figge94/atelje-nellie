@@ -106,8 +106,15 @@ public class PosterService {
         }
     }
 
-    public List<Poster> findAll() {
-        return posterRepository.findAll(Sort.by("id")).stream()
+    public List<Poster> findAll(String sort) {
+        Sort order = switch (sort) {
+            case "price-asc" -> Sort.by(Sort.Order.asc("price"), Sort.Order.asc("id"));
+            case "price-desc" -> Sort.by(Sort.Order.desc("price"), Sort.Order.asc("id"));
+            case "newest" -> Sort.by(Sort.Direction.DESC, "id");
+            default -> Sort.by("id");
+        };
+
+        return posterRepository.findAll(order).stream()
                 .map(PosterEntity::toPoster)
                 .toList();
     }

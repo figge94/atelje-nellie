@@ -1,6 +1,5 @@
 package se.findersson.ateljenellie.controller;
 
-import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Controller;
@@ -25,8 +24,11 @@ public class PosterController {
     }
 
     @GetMapping("/posters")
-    public String posters(Model model) {
-        model.addAttribute("posters", posterService.findAll());
+    public String posters(
+            @RequestParam(name = "sort", defaultValue = "oldest") String sort,
+            Model model) {
+        model.addAttribute("posters", posterService.findAll(sort));
+        model.addAttribute("sort", sort);
         return "posters";
     }
 
@@ -47,12 +49,6 @@ public class PosterController {
             @Valid @ModelAttribute("posterForm") PosterForm form,
             BindingResult result,
             RedirectAttributes redirectAttributes) {
-
-        if (form.getSalePrice() != null && form.getPrice() != null
-                && form.getSalePrice().compareTo(form.getPrice()) >= 0) {
-            result.rejectValue("salePrice", "salePrice.tooHigh",
-                    "Reapriset måste vara lägre än ordinarie pris.");
-        }
 
         validateSalePrice(form, result);
 
