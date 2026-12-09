@@ -13,6 +13,8 @@ import se.findersson.ateljenellie.PosterForm;
 import se.findersson.ateljenellie.service.PosterService;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
+import java.io.IOException;
+
 @Controller
 public class PosterController {
 
@@ -56,7 +58,18 @@ public class PosterController {
             return "poster-form";
         }
 
-        Long id = posterService.create(form);
+        Long id;
+        try {
+            id = posterService.create(form);
+        } catch (IllegalArgumentException exception) {
+            result.rejectValue("image", "image.invalid", exception.getMessage());
+            return "poster-form";
+        } catch (IOException exception) {
+            result.rejectValue("image", "image.uploadFailed",
+                    "Bilden kunde inte läsas eller sparas.");
+            return "poster-form";
+        }
+
         redirectAttributes.addFlashAttribute("savedMessage", "Postern sparades med id " + id + ".");
         return "redirect:/posters/new";
     }
