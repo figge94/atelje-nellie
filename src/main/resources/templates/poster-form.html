@@ -2,23 +2,85 @@
 <html lang="sv" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Ny poster</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.8/dist/lux/bootstrap.min.css">
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Allura&display=swap">
+    <title>Ny poster | Ateljé Nellie</title>
 </head>
-<body>
-<h1>Ny poster</h1>
-<form th:action="@{/posters}" th:object="${posterForm}" method="post">
-    <label for="title">Titel</label>
-    <input id="title" type="text" th:field="*{title}">
-    <p th:errors="*{title}"></p>
-    <label for="price">Pris (kr)</label>
-    <input id="price" type="number" step="0.01" th:field="*{price}">
-    <p th:errors="*{price}"></p>
+<body class="bg-light">
+<div th:replace="~{fragments/navbar :: navbar}"></div>
 
-    <label for="imageFile">Bildens filnamn</label>
-    <input id="imageFile" type="text" th:field="*{imageFile}">
-    <p th:errors="*{imageFile}"></p>
-    <button type="submit">Kontrollera titel</button>
-</form>
-<p th:if="${validTitle}">Titeln är giltig.</p>
+<main class="container py-4 py-md-5">
+    <div class="mx-auto" style="max-width: 760px;">
+        <h1 class="h2 mb-4">Ny poster</h1>
+
+        <div th:if="${savedMessage}" th:text="${savedMessage}"
+             class="alert alert-success" role="status"></div>
+
+        <form th:action="@{/posters}" th:object="${posterForm}" method="post"
+              class="bg-white border rounded-3 shadow-sm p-4 p-md-5">
+            <div class="row g-3">
+                <div class="col-12">
+                    <label class="form-label" for="title">Titel</label>
+                    <input class="form-control" id="title" type="text"
+                           th:field="*{title}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{title}"></div>
+                </div>
+
+                <div class="col-12">
+                    <label class="form-label" for="description">Beskrivning</label>
+                    <textarea class="form-control" id="description" rows="3"
+                              th:field="*{description}"></textarea>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="price">Pris (kr)</label>
+                    <input class="form-control" id="price" type="number" step="0.01"
+                           th:field="*{price}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{price}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="salePrice">Reapris (kr, valfritt)</label>
+                    <input class="form-control" id="salePrice" type="number" step="0.01"
+                           th:field="*{salePrice}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{salePrice}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="size">Mått</label>
+                    <input class="form-control" id="size" type="text" th:field="*{size}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="paper">Papper</label>
+                    <input class="form-control" id="paper" type="text" th:field="*{paper}">
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="stockQuantity">Antal i lager</label>
+                    <input class="form-control" id="stockQuantity" type="number" min="0" step="1"
+                           th:field="*{stockQuantity}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{stockQuantity}"></div>
+                </div>
+
+                <div class="col-md-6">
+                    <label class="form-label" for="imageFile">Bildens filnamn</label>
+                    <input class="form-control" id="imageFile" type="text"
+                           placeholder="nellie-agility.jpg"
+                           th:field="*{imageFile}" th:errorclass="is-invalid">
+                    <div class="invalid-feedback" th:errors="*{imageFile}"></div>
+                </div>
+            </div>
+
+            <div class="d-flex flex-wrap gap-2 mt-4">
+                <button class="btn btn-primary" type="submit">Spara poster</button>
+                <a class="btn btn-outline-secondary" th:href="@{/posters}">Till katalogen</a>
+            </div>
+        </form>
+    </div>
+</main>
 </body>
 </html>

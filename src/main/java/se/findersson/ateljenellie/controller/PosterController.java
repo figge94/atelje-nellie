@@ -11,6 +11,7 @@ import org.springframework.web.server.ResponseStatusException;
 import se.findersson.ateljenellie.Poster;
 import se.findersson.ateljenellie.PosterForm;
 import se.findersson.ateljenellie.service.PosterService;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 @Controller
 public class PosterController {
@@ -43,13 +44,21 @@ public class PosterController {
     public String createPoster(
             @Valid @ModelAttribute("posterForm") PosterForm form,
             BindingResult result,
-            Model model) {
+            RedirectAttributes redirectAttributes) {
+
+        if (form.getSalePrice() != null && form.getPrice() != null
+                && form.getSalePrice().compareTo(form.getPrice()) >= 0) {
+            result.rejectValue("salePrice", "salePrice.tooHigh",
+                    "Reapriset måste vara lägre än ordinarie pris.");
+        }
+
         if (result.hasErrors()) {
             return "poster-form";
         }
 
-        model.addAttribute("validTitle", true);
-        return "poster-form";
+        Long id = posterService.create(form);
+        redirectAttributes.addFlashAttribute("savedMessage", "Postern sparades med id " + id + ".");
+        return "redirect:/posters/new";
     }
 
     @PostMapping("/varukorg")
@@ -60,9 +69,7 @@ public class PosterController {
     }
 
     private Poster findPoster(long posterId) {
-        return posterService.findAll().stream()
-                .filter(poster -> poster.id() == posterId)
-                .findFirst()
+        return posterService.findById(posterId)
                 .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
     }
 }
