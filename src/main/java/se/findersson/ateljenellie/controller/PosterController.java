@@ -54,6 +54,8 @@ public class PosterController {
                     "Reapriset måste vara lägre än ordinarie pris.");
         }
 
+        validateSalePrice(form, result);
+
         if (result.hasErrors()) {
             return "poster-form";
         }
@@ -72,6 +74,54 @@ public class PosterController {
 
         redirectAttributes.addFlashAttribute("savedMessage", "Postern sparades med id " + id + ".");
         return "redirect:/posters/new";
+    }
+
+    @GetMapping("/posters/{id}/edit")
+    public String editPoster(@PathVariable("id") long id, Model model) {
+        PosterForm form = posterService.findForm(id)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND));
+
+        model.addAttribute("posterForm", form);
+        model.addAttribute("editId", id);
+        return "poster-form";
+    }
+
+    @PostMapping("/posters/{id}/edit")
+    public String updatePoster(
+            @PathVariable("id") long id,
+            @Valid @ModelAttribute("posterForm") PosterForm form,
+            BindingResult result,
+            Model model) {
+
+        model.addAttribute("editId", id);
+        validateSalePrice(form, result);
+
+        if (result.hasErrors()) {
+            return "poster-form";
+        }
+
+        try {
+            if (!posterService.update(id, form)) {
+                throw new ResponseStatusException(HttpStatus.NOT_FOUND);
+            }
+        } catch (IllegalArgumentException exception) {
+            result.rejectValue("image", "image.invalid", exception.getMessage());
+            return "poster-form";
+        } catch (IOException exception) {
+            result.rejectValue("image", "image.uploadFailed",
+                    "Bilden kunde inte läsas eller sparas.");
+            return "poster-form";
+        }
+
+        return "redirect:/posters/" + id;
+    }
+
+    private void validateSalePrice(PosterForm form, BindingResult result) {
+        if (form.getSalePrice() != null && form.getPrice() != null
+                && form.getSalePrice().compareTo(form.getPrice()) >= 0) {
+            result.rejectValue("salePrice", "salePrice.tooHigh",
+                    "Reapriset måste vara lägre än ordinarie pris.");
+        }
     }
 
     @PostMapping("/varukorg")

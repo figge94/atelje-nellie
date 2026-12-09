@@ -58,4 +58,25 @@ public class PosterEntity {
     public Poster toPoster() {
         return new Poster(id, title, price, description, size, paper, imageFile);
     }
+
+    public void update(String title, BigDecimal price, BigDecimal salePrice,
+                       String description, String size, String paper,
+                       int stockQuantity, String imageFile) {
+        this.title = title;
+        this.price = price;
+        this.salePrice = salePrice;
+        this.description = description;
+        this.size = size;
+        this.paper = paper;
+        this.stockQuantity = stockQuantity;
+        this.imageFile = imageFile;
+    }
+
+    public BigDecimal getSalePrice() {
+        return salePrice;
+    }
+
+    public int getStockQuantity() {
+        return stockQuantity;
+    }
 }

@@ -27,32 +27,49 @@ public class PosterService {
     }
 
     public Long create(PosterForm form) throws IOException {
-        BufferedImage image = readImage(form.getImage());
-        Path directory = Files.createDirectories(Path.of("uploads", "images"));
-        String imageFile = UUID.randomUUID() + ".png";
-        Path target = directory.resolve(imageFile);
+        return save(form, null);
+    }
 
-        PosterEntity poster = new PosterEntity(
-                form.getTitle(),
-                form.getPrice(),
-                form.getSalePrice(),
-                form.getDescription(),
-                form.getSize(),
-                form.getPaper(),
-                form.getStockQuantity(),
-                imageFile
-        );
+    private Long save(PosterForm form, PosterEntity existing) throws IOException {
+        Path target = null;
+        String imageFile = existing == null ? null : existing.toPoster().imageFile();
+        MultipartFile upload = form.getImage();
 
         try {
-            if (!ImageIO.write(image, "png", target.toFile())) {
-                throw new IOException("Kunde inte skriva PNG-filen.");
+            if (existing == null || (upload != null && !upload.isEmpty())) {
+                BufferedImage image = readImage(upload);
+                Path directory = Files.createDirectories(Path.of("uploads", "images"));
+                imageFile = UUID.randomUUID() + ".png";
+                target = directory.resolve(imageFile);
+
+                if (!ImageIO.write(image, "png", target.toFile())) {
+                    throw new IOException("Kunde inte skriva PNG-filen.");
+                }
             }
+
+            PosterEntity poster = existing;
+            if (poster == null) {
+                poster = new PosterEntity(
+                        form.getTitle(), form.getPrice(), form.getSalePrice(),
+                        form.getDescription(), form.getSize(), form.getPaper(),
+                        form.getStockQuantity(), imageFile
+                );
+            } else {
+                poster.update(
+                        form.getTitle(), form.getPrice(), form.getSalePrice(),
+                        form.getDescription(), form.getSize(), form.getPaper(),
+                        form.getStockQuantity(), imageFile
+                );
+            }
+
             return posterRepository.saveAndFlush(poster).getId();
         } catch (IOException | RuntimeException exception) {
-            try {
-                Files.deleteIfExists(target);
-            } catch (IOException cleanupException) {
-                exception.addSuppressed(cleanupException);
+            if (target != null) {
+                try {
+                    Files.deleteIfExists(target);
+                } catch (IOException cleanupException) {
+                    exception.addSuppressed(cleanupException);
+                }
             }
             throw exception;
         }
@@ -97,5 +114,30 @@ public class PosterService {
 
     public Optional<Poster> findById(long id) {
         return posterRepository.findById(id).map(PosterEntity::toPoster);
+    }
+
+    public Optional<PosterForm> findForm(long id) {
+        return posterRepository.findById(id).map(entity -> {
+            Poster poster = entity.toPoster();
+            PosterForm form = new PosterForm();
+            form.setTitle(poster.title());
+            form.setPrice(poster.price());
+            form.setDescription(poster.description());
+            form.setSize(poster.size());
+            form.setPaper(poster.paper());
+            form.setSalePrice(entity.getSalePrice());
+            form.setStockQuantity(entity.getStockQuantity());
+            return form;
+        });
+    }
+
+    public boolean update(long id, PosterForm form) throws IOException {
+        Optional<PosterEntity> found = posterRepository.findById(id);
+        if (found.isEmpty()) {
+            return false;
+        }
+
+        save(form, found.get());
+        return true;
     }
 }

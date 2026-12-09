@@ -14,13 +14,14 @@
 
 <main class="container py-4 py-md-5">
     <div class="mx-auto" style="max-width: 760px;">
-        <h1 class="h2 mb-4">Ny poster</h1>
+        <h1 class="h2 mb-4"
+            th:text="${editId == null ? 'Ny poster' : 'Redigera poster'}">Ny poster</h1>
 
         <div th:if="${savedMessage}" th:text="${savedMessage}"
              class="alert alert-success" role="status"></div>
 
-        <form th:action="@{/posters}" th:object="${posterForm}"
-              method="post" enctype="multipart/form-data">
+        <form th:action="${editId == null} ? @{/posters} : @{/posters/{id}/edit(id=${editId})}"
+              th:object="${posterForm}" method="post" enctype="multipart/form-data">
             <div class="row g-3">
                 <div class="col-12">
                     <label class="form-label" for="title">Titel</label>
@@ -72,6 +73,9 @@
                            accept="image/jpeg,image/png"
                            th:classappend="${#fields.hasErrors('image')} ? 'is-invalid' : ''">
                     <div class="invalid-feedback" th:errors="*{image}"></div>
+                    <p th:if="${editId != null}" class="form-text">
+                        Lämna bildfältet tomt för att behålla nuvarande bild.
+                    </p>
                 </div>
             </div>
 
