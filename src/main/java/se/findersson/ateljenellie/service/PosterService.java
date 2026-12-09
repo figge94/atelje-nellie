@@ -3,9 +3,9 @@ package se.findersson.ateljenellie.service;
 import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
-import se.findersson.ateljenellie.Poster;
+import se.findersson.ateljenellie.model.Poster;
 import se.findersson.ateljenellie.PosterEntity;
-import se.findersson.ateljenellie.PosterForm;
+import se.findersson.ateljenellie.form.PosterForm;
 import se.findersson.ateljenellie.repository.PosterRepository;
 
 import javax.imageio.ImageIO;

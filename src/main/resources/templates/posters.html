@@ -1,8 +1,7 @@
 <!doctype html>
 <html lang="sv" xmlns:th="http://www.thymeleaf.org">
-<head th:replace="~{fragments/head :: head(~{::title}, ~{::link})}">
+<head th:replace="~{fragments/head :: head(~{::title}, ~{})}">
     <title>Posters | Ateljé Nellie</title>
-    <link rel="stylesheet" th:href="@{/css/cards.css}">
 </head>
 <body class="bg-light">
 <div th:replace="~{fragments/navbar :: navbar}"></div>

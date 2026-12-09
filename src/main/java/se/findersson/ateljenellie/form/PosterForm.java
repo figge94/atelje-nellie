@@ -1,4 +1,4 @@
-package se.findersson.ateljenellie;
+package se.findersson.ateljenellie.form;
 
 import jakarta.validation.constraints.DecimalMin;
 import jakarta.validation.constraints.Digits;

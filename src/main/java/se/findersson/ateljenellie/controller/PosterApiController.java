@@ -5,7 +5,7 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
-import se.findersson.ateljenellie.Poster;
+import se.findersson.ateljenellie.model.Poster;
 import se.findersson.ateljenellie.service.PosterService;
 
 import java.util.List;

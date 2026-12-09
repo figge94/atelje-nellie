@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 import org.springframework.web.util.WebUtils;
-import se.findersson.ateljenellie.Poster;
+import se.findersson.ateljenellie.model.Poster;
 import se.findersson.ateljenellie.service.PosterService;
 
 import java.math.BigDecimal;

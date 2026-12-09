@@ -7,8 +7,8 @@ import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
-import se.findersson.ateljenellie.Poster;
-import se.findersson.ateljenellie.PosterForm;
+import se.findersson.ateljenellie.model.Poster;
+import se.findersson.ateljenellie.form.PosterForm;
 import se.findersson.ateljenellie.service.PosterService;
 import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 

@@ -1,4 +1,4 @@
-package se.findersson.ateljenellie;
+package se.findersson.ateljenellie.model;
 
 import java.math.BigDecimal;
 
